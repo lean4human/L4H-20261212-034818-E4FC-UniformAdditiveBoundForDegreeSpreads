@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least possible order in the paper is one greater than the positive degeneracy parameter, so the permitted vertex types are nonempty.",
+      "clause": "graphs-and-order",
+      "conclusion": "All windows and both minimization problems are evaluated on graphs with the same given order.",
+      "definitions": "Mathlib SimpleGraph has symmetric irreflexive adjacency, and Fin n models a vertex set of exactly that finite cardinality.",
+      "dependencies": "Relabeling a finite graph onto a finite ordinal preserves adjacency, degrees, cliques, and the order used in the paper.",
+      "hypotheses": "The same graph domain applies to both minima. The conjecture restricts the degeneracy parameter to positive values and the orders to the eventual range.",
+      "nonvacuity": "A complete initial clique with the remaining vertices attached to that clique provides graphs on the exact permitted number of vertices.",
+      "quantifiers": "Every graph in either class is on an exact order fixed by the outer natural number for the vertex count.",
+      "scope_and_credit": "The ambient graph convention is given in the opening paragraph of Caro and Zarb’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width zero gives one degree value, and either endpoint is included whenever the width is positive.",
+      "clause": "closed-window",
+      "conclusion": "The cardinality of the filtered set is the number of vertices in the paper’s window, counting each qualifying vertex once.",
+      "definitions": "The two weak inequalities in the filter specify membership in the closed interval of degrees.",
+      "dependencies": "The window only uses Mathlib’s finite vertex set and natural simple graph degree.",
+      "hypotheses": "The width and left endpoint are natural numbers. Vertex degrees are computed in the entire ambient graph.",
+      "nonvacuity": "A graph of permitted order has a vertex, and the window starting at that vertex’s degree contains it.",
+      "quantifiers": "For each graph and each natural width, a candidate window counts every vertex whose degree lies between the selected bounds.",
+      "scope_and_credit": "The window convention is the degree-spread counting formula in Section One of Caro and Zarb’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The start at the vertex count contributes zero. The start zero and all possible nonempty windows at width zero are included.",
+      "clause": "maximum-window",
+      "conclusion": "Every nonempty window has its start in the finite range, and a larger start contributes zero to the maximum.",
+      "definitions": "The supremum combines whole-window cardinalities, in agreement with the maximum of the degree-frequency sums in the paper.",
+      "dependencies": "The correspondence uses the finite graph degree bound and the equality of the finite ordinal cardinality and the graph order.",
+      "hypotheses": "On a simple graph of the given order, every vertex degree is strictly less than the vertex count.",
+      "nonvacuity": "The finite range contains the start zero and also contains the degree of any vertex in the stated nonempty graphs.",
+      "quantifiers": "The spread takes the maximum over each natural window start. The Lean finite range includes zero through the vertex count.",
+      "scope_and_credit": "This is the window formulation of the spread in Equation One of Caro and Zarb’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero position has zero predecessors. At the first position after the initial clique, the count reaches the degeneracy parameter.",
+      "clause": "maximal-degenerate",
+      "conclusion": "By Lemma Five the saturated order is equivalent to being degenerate and maximal under the addition of edges on the fixed vertex set.",
+      "definitions": "A vertex’s earlier neighbors are its actual adjacent predecessors. The first positions see every predecessor, and later positions have exactly the degeneracy parameter as their back-degree.",
+      "dependencies": "The count relies on the local filter for earlier neighbors. The source equivalence is the structural characterization in Lemma Five.",
+      "hypotheses": "Lemma Five applies for positive degeneracy parameter and order at least that parameter. The conjecture uses orders at least one larger.",
+      "nonvacuity": "The clique attachment construction yields a saturated order on every graph order used in the conjecture.",
+      "quantifiers": "The existence of a vertex order is over all permutations. Saturation imposes the required count at every position in that order.",
+      "scope_and_credit": "Caro and Zarb use this characterization in Lemma Five and credit the standard result to Lick and White.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first allowed graph order, the initial clique plus its first attachment forms a complete graph.",
+      "clause": "tree-construction",
+      "conclusion": "In a saturated order, the later earlier-neighbor cliques are exactly the attachment cliques. The construction in turn supplies such an order.",
+      "definitions": "Saturation forces the first seed vertices to form a clique and forces the specified number of earlier neighbors on every later vertex.",
+      "dependencies": "The clique condition uses Mathlib’s simple graph predicate on the same filtered earlier-neighbor set as the saturated order.",
+      "hypotheses": "There are at least as many vertices as seeds, with the conjecture using at least one additional vertex.",
+      "nonvacuity": "Keeping the initial clique as the attachment clique at every step yields one eligible tree for any permitted order.",
+      "quantifiers": "There exists a construction order, and the clique requirement applies at every position after the initial seed vertices.",
+      "scope_and_credit": "The tree construction and inclusion in the maximal degenerate class are given in Section Two of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width zero minimizes the repetition number of a degree. The first admitted order has a complete graph witness.",
+      "clause": "tree-minimum",
+      "conclusion": "The left side uses the minimum tree spread at the exact order with the stated window width.",
+      "definitions": "The natural infimum of the nonempty set of tree spreads is an attained minimum.",
+      "dependencies": "The expression depends on the tree predicate, the window maximum, and the well-order of the natural numbers.",
+      "hypotheses": "The fixed graph order meets the source range and the width is a nonnegative integer.",
+      "nonvacuity": "The fixed-clique attachment construction realizes an element of the set whose infimum is taken.",
+      "quantifiers": "A candidate spread is included exactly when at least one tree at the prescribed graph order realizes it.",
+      "scope_and_credit": "Caro and Zarb introduce this tree minimum in Section Two, Subsection Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Window width zero and the smallest order remain part of the minimization conventions.",
+      "clause": "maximal-degenerate-minimum",
+      "conclusion": "The first term on the right side is the maximal degenerate minimum using the same width as the tree minimum.",
+      "definitions": "The natural infimum selects the attained minimum from the spreads of the maximal degenerate class.",
+      "dependencies": "The definition combines the local edge-maximal predicate with the shared spread and the natural infimum.",
+      "hypotheses": "The order bound guarantees that the saturated-order criterion agrees with the paper’s graph class.",
+      "nonvacuity": "Every constructed tree supplies a saturated order and hence a witness for the maximal degenerate class.",
+      "quantifiers": "A candidate spread must be witnessed by an edge-maximal degenerate graph on the same exact vertex set size.",
+      "scope_and_credit": "Caro and Zarb define this minimum in Section One and characterize its graph class in Lemma Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same positive coefficient must work for degeneracy parameter one and window width zero.",
+      "clause": "absolute-constant",
+      "conclusion": "The same coefficient governs the upper comparison in every admissible window width and degeneracy parameter.",
+      "definitions": "The universal coefficient makes the linear error in the degeneracy parameter uniform over both parameters.",
+      "dependencies": "Casting the two natural minima to reals allows a real coefficient. The source gives the absolute constant in the final conjecture.",
+      "hypotheses": "The coefficient is strictly positive. Any finite nonnegative upper coefficient could be enlarged to a positive one.",
+      "nonvacuity": "The universal parameter set includes positive degeneracy and zero width, with arbitrarily large admissible orders.",
+      "quantifiers": "A single positive real coefficient is existentially bound outside both universal parameter quantifiers.",
+      "scope_and_credit": "Caro and Zarb proposed existence of the uniform coefficient. The cited Trureturing theorem supplies the value two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the threshold is allowed. The width can be zero and the degeneracy parameter can be one.",
+      "clause": "eventual-order",
+      "conclusion": "For each allowed pair the inequality holds at every order from its threshold onward.",
+      "definitions": "The function notation for the threshold records dependence on the two parameters. Lean encodes it through binder order.",
+      "dependencies": "The paper’s standing ranges and final phrase about sufficiently large orders support taking the maximum of any valid cutoff and the least admitted order.",
+      "hypotheses": "The threshold is at least one more than the degeneracy parameter and the order is at least the threshold.",
+      "nonvacuity": "Every finite natural threshold leaves infinitely many admissible orders, and both graph classes have examples at each of those orders.",
+      "quantifiers": "For each natural parameter pair with positive degeneracy, a natural threshold is chosen before the universal quantifier over larger orders.",
+      "scope_and_credit": "The parameter range is from Section One and the eventual-order requirement is from Caro and Zarb’s conjecture after Problem Thirty-Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted. No lower restriction on the width beyond being a natural number is introduced.",
+      "clause": "upper-bound",
+      "conclusion": "The weak inequality bounds the tree minimum above by the maximal degenerate minimum plus the linear error.",
+      "definitions": "Both terms are minima for their respective graph classes. The coefficient multiplies the shared degeneracy parameter in the reals.",
+      "dependencies": "The target uses the local spread and graph definitions. The positive proof uses the stronger pinned additive inequality with the same direction.",
+      "hypotheses": "The coefficient is positive and uniform, with positive degeneracy parameter, natural width and an order in the prescribed tail.",
+      "nonvacuity": "Both natural infima are attained by admissible graphs, so the comparison evaluates actual spread minima.",
+      "quantifiers": "The comparison is inside the universal quantifier over orders at or above the parameter-dependent threshold.",
+      "scope_and_credit": "This is the inequality Caro and Zarb conjecture immediately after Problem Thirty-Five. Trureturing is credited for its later all-width proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8320a3446423ce517238f3a78bf8c0f0b150767d43aef96590bdf5114b6c67ed",
+  "repository": "lean4human/L4H-20261212-034818-E4FC-UniformAdditiveBoundForDegreeSpreads",
+  "reviewer_operation": "site-review-E0HdFHB9wvMafR8ktIu3OAfd6T2vJO51aQWb7v_UcLI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final conjecture in the first arXiv version is covered by the clauses for graph order, closed windows and their maximum, the two graph classes and their attained minima, the uniform positive coefficient, the parameter-dependent threshold, and the upper comparison. Section One fixes the parameter ranges. Lemma Five and the tree construction in Section Two justify the local class definitions. The nearby question of equality of normalized limits and the prior wide-window result have their own locations and attribution.",
+  "source_digest": "9bc65c042a02e502de8a62065c59ba9e4dc6a2345764d13d41b68567b5953cdf",
+  "target_id": "proposition"
+}
