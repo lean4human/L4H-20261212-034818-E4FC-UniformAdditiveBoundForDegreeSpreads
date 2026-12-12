@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every graph is finite, simple and undirected. Its edges are unordered pairs of distinct vertices, with at most one edge per pair. Both graph classes below have exactly $n$ vertices",
+      "id": "graphs-and-order",
+      "lean_fragment": "noncomputable def caroZarbDegreeWindow {n : ℕ} (G : SimpleGraph (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $k$-spread of a graph $G$ is the largest number of vertices whose degrees in $G$ lie in a single interval $[a,a+k]$, where $a$ ranges over the nonnegative integers and both endpoints count.",
+      "id": "closed-window",
+      "lean_fragment": "Finset.univ.filter fun v => a ≤ G.degree v ∧ G.degree v ≤ a + k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is the largest number of vertices whose degrees in $G$ lie in a single interval $[a,a+k]$, where $a$ ranges over the nonnegative integers and both endpoints count.",
+      "id": "maximum-window",
+      "lean_fragment": "(Finset.range (Fintype.card (Fin n) + 1)).sup fun a => (caroZarbDegreeWindow G k a).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is $d$-degenerate if every nonempty subgraph has a vertex of degree at most $d$ within that subgraph. It is edge-maximal $d$-degenerate if it is $d$-degenerate and adding any missing edge between its existing vertices destroys $d$-degeneracy.",
+      "id": "maximal-degenerate",
+      "lean_fragment": "def caroZarbIsSaturatedOrder {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ)\n    (order : Fin n ≃ Fin n) : Prop :=\n  ∀ i : Fin n, (caroZarbEarlierNeighbors G order i).card = min d i.val\n\n/-- The saturated order characterization of edge-maximal degeneracy, as in Lemma 5. -/\ndef caroZarbIsMaximalDegenerate {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop :=\n  ∃ order : Fin n ≃ Fin n, caroZarbIsSaturatedOrder G d order",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $d$-tree starts with the complete graph $K_d$. Each new vertex is joined to precisely the vertices of an existing clique of size $d$.",
+      "id": "tree-construction",
+      "lean_fragment": "def caroZarbIsDTree {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop :=\n  d ≤ n ∧ ∃ order : Fin n ≃ Fin n, caroZarbIsSaturatedOrder G d order ∧\n    ∀ i : Fin n, d ≤ i.val → G.IsClique (caroZarbEarlierNeighbors G order i : Set (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{MT}(n,d,k)$ be the minimum $k$-spread among $d$-trees on exactly $n$ vertices",
+      "id": "tree-minimum",
+      "lean_fragment": "noncomputable def caroZarbMT (n d k : ℕ) : ℕ :=\n  sInf {s : ℕ | ∃ G : SimpleGraph (Fin n),\n    caroZarbIsDTree G d ∧ caroZarbDegreeSpread G k = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\operatorname{MD}(n,d,k)$ be the minimum $k$-spread among edge-maximal $d$-degenerate graphs on exactly $n$ vertices.",
+      "id": "maximal-degenerate-minimum",
+      "lean_fragment": "noncomputable def caroZarbMD (n d k : ℕ) : ℕ :=\n  sInf {s : ℕ | ∃ G : SimpleGraph (Fin n),\n    caroZarbIsMaximalDegenerate G d ∧ caroZarbDegreeSpread G k = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Caro and Zarb conjecture that there is an absolute real constant $C>0$",
+      "id": "absolute-constant",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ d k : ℕ, 1 ≤ d → ∃ N : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $d\\ge 1$ and every integer $k\\ge 0$, there is an integer threshold $N(d,k)\\ge d+1$ such that for every integer $n\\ge N(d,k)$",
+      "id": "eventual-order",
+      "lean_fragment": "∀ d k : ℕ, 1 ≤ d → ∃ N : ℕ, d + 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{MT}(n,d,k)\\le \\operatorname{MD}(n,d,k)+Cd$$",
+      "id": "upper-bound",
+      "lean_fragment": "(caroZarbMT n d k : ℝ) ≤ (caroZarbMD n d k : ℝ) + C * (d : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-87eccb46d9f27c5feca1a99869f792a692c51f9d",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks for one positive real constant, uniform in the degeneracy parameter and the window width. For each pair of parameters, it bounds the increase by that constant times the degeneracy parameter at all sufficiently large orders.",
+      "credit": "Yair Caro and Christina Zarb posed the conjecture in the concluding section of their 2026 paper. Their Theorem Thirty-One covers sufficiently wide windows. Trureturing supplied the cited Lean theorem, which gives the absolute constant two for every window width at every order in the paper’s range.",
+      "motivation": "Degree spreads measure how many vertices can share a narrow band of degrees. Comparing the two graph classes asks how much larger the smallest possible spread becomes when each new vertex must attach to a clique.",
+      "statement": "Let $\\operatorname{MT}(n,d,k)$ be the minimum $k$-spread among $d$-trees on exactly $n$ vertices, and let $\\operatorname{MD}(n,d,k)$ be the minimum $k$-spread among edge-maximal $d$-degenerate graphs on exactly $n$ vertices.\n\nCaro and Zarb conjecture that there is an absolute real constant $C>0$ such that for every integer $d\\ge 1$ and every integer $k\\ge 0$, there is an integer threshold $N(d,k)\\ge d+1$ such that for every integer $n\\ge N(d,k)$,\n\n$$\\operatorname{MT}(n,d,k)\\le \\operatorname{MD}(n,d,k)+Cd$$",
+      "title": "Caro and Zarb’s uniform additive conjecture for degree spreads"
+    },
+    "zh": {
+      "contribution": "猜想要求一个同时适用于所有退化度参数和窗口宽度的正实常数。对每组参数，顶点数充分大时，最小跨度的增量至多为这个常数乘以退化度参数。",
+      "credit": "Yair Caro 与 Christina Zarb 在二〇二六年论文的结语中提出此猜想。他们的定理三十一证明了窗口足够宽时的加性界。所引 Trureturing Lean 定理在论文允许的每个顶点数和窗口宽度下都给出绝对常数二。",
+      "motivation": "度数跨度衡量有多少顶点的度数可以落在同一个窄区间内。比较两类图的最小度数跨度，可以衡量要求每个新顶点附着到一个团时，最小跨度最多增加多少。",
+      "statement": "记 $\\operatorname{MT}(n,d,k)$ 为恰有 $n$ 个顶点的 $d$-树中的最小 $k$-跨度，记 $\\operatorname{MD}(n,d,k)$ 为恰有 $n$ 个顶点的边极大 $d$-退化图中的最小 $k$-跨度。\n\nCaro 与 Zarb 猜想，存在一个绝对实常数 $C>0$，使得对每个整数 $d\\ge 1$ 和每个整数 $k\\ge 0$，都存在整数阈值 $N(d,k)\\ge d+1$，使得对每个整数 $n\\ge N(d,k)$ 都有下式成立。\n\n$$\\operatorname{MT}(n,d,k)\\le \\operatorname{MD}(n,d,k)+Cd$$",
+      "title": "Caro 与 Zarb 的度数跨度一致加性界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034818-E4FC-UniformAdditiveBoundForDegreeSpreads",
+  "review_scope": {
+    "boundary_cases": "Zero window width counts vertices of one repeated degree. Degeneracy parameter one is admitted. At the smallest permitted order, the complete graph belongs to both classes. Equality at each window endpoint and at the order threshold is included.",
+    "correspondence": {
+      "conclusion": "The minimum spread among the trees is at most the minimum among edge-maximal degenerate graphs plus the positive absolute constant times the degeneracy parameter.",
+      "correspondence": "The Lean graph predicates encode the source construction orders, and the natural infima attain the minima on the stated domain. The real casts preserve cardinality comparisons and allow a real coefficient.",
+      "definitions": "Section One defines spread by a closed integer window and the minimum in edge-maximal degenerate graphs. Section Two gives the saturated ordering in Lemma Five, the clique attachment construction, and the tree minimum.",
+      "hypotheses": "The graphs are finite, simple and undirected, with the same exact number of vertices. The degeneracy parameter is positive, the window width is nonnegative, and the order is at least one more than the degeneracy parameter.",
+      "reviewer": "site-review-E0HdFHB9wvMafR8ktIu3OAfd6T2vJO51aQWb7v_UcLI",
+      "scope": "The source conjecture uses all permitted degeneracy parameters and window widths. Problem Thirty-Five independently asks whether the two normalized limits agree. The paper’s wide-window result and the later Trureturing formal proof retain their respective attribution.",
+      "source_statement": "The target is the conjecture by Yair Caro and Christina Zarb immediately following Problem Thirty-Five in Section Six of their first arXiv version."
+    },
+    "dependencies": "The target imports Mathlib and defines the spread and graph classes locally. The separate positive proof bridges these definitions to the pinned Trureturing module and uses its unconditional additive comparison.",
+    "domains": "Lean uses natural numbers for the graph order, degeneracy parameter, window width and threshold. A positive real coefficient is chosen before the two parameters, then the threshold is selected for each pair.",
+    "nonvacuity": "Starting with the complete graph on the prescribed number of seed vertices and repeatedly attaching to that fixed clique constructs a graph in both classes at every permitted order. Each threshold leaves an unbounded tail of natural orders.",
+    "preparer": "site-publication-87eccb46d9f27c5feca1a99869f792a692c51f9d",
+    "reviewer": "site-review-E0HdFHB9wvMafR8ktIu3OAfd6T2vJO51aQWb7v_UcLI",
+    "source_sha256": "9bc65c042a02e502de8a62065c59ba9e4dc6a2345764d13d41b68567b5953cdf",
+    "target_digest": "4e66f426961d7d90fd33d4f514cf2a71aeff06cb72f0c4ef74905ae1a37b8301"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Christina Zarb"
+    ],
+    "locator": "Section Six, the conjecture immediately after Problem Thirty-Five",
+    "path": "README.md",
+    "prior_credit": "Yair Caro and Christina Zarb posed the conjecture. Their Theorem Thirty-One proves an additive bound for sufficiently wide degree windows. Trureturing subsequently supplied the stronger all-width Lean bound cited below.",
+    "revision": "87eccb46d9f27c5feca1a99869f792a692c51f9d",
+    "sha256": "9bc65c042a02e502de8a62065c59ba9e4dc6a2345764d13d41b68567b5953cdf"
+  },
+  "source_digest": "9bc65c042a02e502de8a62065c59ba9e4dc6a2345764d13d41b68567b5953cdf",
+  "sources": {
+    "README.md": {
+      "sha256": "9bc65c042a02e502de8a62065c59ba9e4dc6a2345764d13d41b68567b5953cdf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\nnoncomputable def caroZarbDegreeWindow {n : ℕ} (G : SimpleGraph (Fin n))\n    (k a : ℕ) : Finset (Fin n) :=\n  Finset.univ.filter fun v => a ≤ G.degree v ∧ G.degree v ≤ a + k\n\nnoncomputable def caroZarbDegreeSpread {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ :=\n  (Finset.range (Fintype.card (Fin n) + 1)).sup fun a => (caroZarbDegreeWindow G k a).card\n\nnoncomputable def caroZarbEarlierNeighbors {n : ℕ} (G : SimpleGraph (Fin n))\n    (order : Fin n ≃ Fin n) (i : Fin n) : Finset (Fin n) :=\n  Finset.univ.filter fun v => G.Adj (order i) v ∧ order.symm v < i\n\ndef caroZarbIsSaturatedOrder {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ)\n    (order : Fin n ≃ Fin n) : Prop :=\n  ∀ i : Fin n, (caroZarbEarlierNeighbors G order i).card = min d i.val\n\n/-- The saturated order characterization of edge-maximal degeneracy, as in Lemma 5. -/\ndef caroZarbIsMaximalDegenerate {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop :=\n  ∃ order : Fin n ≃ Fin n, caroZarbIsSaturatedOrder G d order\n\n/-- The first `d` vertices form the initial clique. Each later vertex attaches to a `d`-clique. -/\ndef caroZarbIsDTree {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop :=\n  d ≤ n ∧ ∃ order : Fin n ≃ Fin n, caroZarbIsSaturatedOrder G d order ∧\n    ∀ i : Fin n, d ≤ i.val → G.IsClique (caroZarbEarlierNeighbors G order i : Set (Fin n))\n\nnoncomputable def caroZarbMD (n d k : ℕ) : ℕ :=\n  sInf {s : ℕ | ∃ G : SimpleGraph (Fin n),\n    caroZarbIsMaximalDegenerate G d ∧ caroZarbDegreeSpread G k = s}\n\nnoncomputable def caroZarbMT (n d k : ℕ) : ℕ :=\n  sInf {s : ℕ | ∃ G : SimpleGraph (Fin n),\n    caroZarbIsDTree G d ∧ caroZarbDegreeSpread G k = s}\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ d k : ℕ, 1 ≤ d → ∃ N : ℕ, d + 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        (caroZarbMT n d k : ℝ) ≤ (caroZarbMD n d k : ℝ) + C * (d : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "4e66f426961d7d90fd33d4f514cf2a71aeff06cb72f0c4ef74905ae1a37b8301"
+  },
+  "target_id": "proposition"
+}

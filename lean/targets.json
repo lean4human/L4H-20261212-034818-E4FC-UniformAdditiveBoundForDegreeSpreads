@@ -24,6 +24,30 @@
           "value": "本猜想刻画把图类限制为相应的树后，最小度数跨度最多能增加多少。加性误差随退化度参数线性增长，且线性系数适用于所有度数窗口宽度。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero window width counts vertices of one repeated degree. Degeneracy parameter one is admitted. At the smallest permitted order, the complete graph belongs to both classes. Equality at each window endpoint and at the order threshold is included.",
+        "correspondence": {
+          "conclusion": "The minimum spread among the trees is at most the minimum among edge-maximal degenerate graphs plus the positive absolute constant times the degeneracy parameter.",
+          "correspondence": "The Lean graph predicates encode the source construction orders, and the natural infima attain the minima on the stated domain. The real casts preserve cardinality comparisons and allow a real coefficient.",
+          "definitions": "Section One defines spread by a closed integer window and the minimum in edge-maximal degenerate graphs. Section Two gives the saturated ordering in Lemma Five, the clique attachment construction, and the tree minimum.",
+          "hypotheses": "The graphs are finite, simple and undirected, with the same exact number of vertices. The degeneracy parameter is positive, the window width is nonnegative, and the order is at least one more than the degeneracy parameter.",
+          "reviewer": "site-review-E0HdFHB9wvMafR8ktIu3OAfd6T2vJO51aQWb7v_UcLI",
+          "scope": "The source conjecture uses all permitted degeneracy parameters and window widths. Problem Thirty-Five independently asks whether the two normalized limits agree. The paper’s wide-window result and the later Trureturing formal proof retain their respective attribution.",
+          "source_statement": "The target is the conjecture by Yair Caro and Christina Zarb immediately following Problem Thirty-Five in Section Six of their first arXiv version."
+        },
+        "dependencies": "The target imports Mathlib and defines the spread and graph classes locally. The separate positive proof bridges these definitions to the pinned Trureturing module and uses its unconditional additive comparison.",
+        "domains": "Lean uses natural numbers for the graph order, degeneracy parameter, window width and threshold. A positive real coefficient is chosen before the two parameters, then the threshold is selected for each pair.",
+        "evidence": {
+          "audit_sha256": "b2c5826a95ff34f57e2c86ef7c7d28179b197118f83ede41f4b57024e5914a38",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8320a3446423ce517238f3a78bf8c0f0b150767d43aef96590bdf5114b6c67ed"
+        },
+        "nonvacuity": "Starting with the complete graph on the prescribed number of seed vertices and repeatedly attaching to that fixed clique constructs a graph in both classes at every permitted order. Each threshold leaves an unbounded tail of natural orders.",
+        "preparer": "site-publication-87eccb46d9f27c5feca1a99869f792a692c51f9d",
+        "reviewer": "site-review-E0HdFHB9wvMafR8ktIu3OAfd6T2vJO51aQWb7v_UcLI",
+        "source_sha256": "9bc65c042a02e502de8a62065c59ba9e4dc6a2345764d13d41b68567b5953cdf",
+        "target_digest": "4e66f426961d7d90fd33d4f514cf2a71aeff06cb72f0c4ef74905ae1a37b8301"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -35,7 +59,7 @@
         "revision": "87eccb46d9f27c5feca1a99869f792a692c51f9d",
         "sha256": "9bc65c042a02e502de8a62065c59ba9e4dc6a2345764d13d41b68567b5953cdf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e66f426961d7d90fd33d4f514cf2a71aeff06cb72f0c4ef74905ae1a37b8301"
     }
   }
